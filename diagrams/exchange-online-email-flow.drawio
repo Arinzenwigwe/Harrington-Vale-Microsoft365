@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-29T20:55:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram name="Email Flow" id="exchange-email-flow">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="HARRINGTON &amp;amp; VALE LLP&lt;br&gt;&lt;font style='font-size:18px'&gt;Exchange Online — Email Flow &amp;amp; Transport Rule Design&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#172B4D;" vertex="1" parent="1">
+          <mxGeometry x="420" y="20" width="760" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sender" value="INTERNAL / EXTERNAL SENDER&lt;br&gt;&lt;font style='font-size:12px'&gt;Outbound or inbound email&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#3973C6;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="120" width="480" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="exo" value="EXCHANGE ONLINE&lt;br&gt;&lt;font style='font-size:12px'&gt;Mail transport pipeline&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EAFE;strokeColor=#8056B3;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="235" width="480" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="priv" value="RULE 1 — PRIVILEGED SUBJECT&lt;br&gt;&lt;font style='font-size:12px'&gt;If subject matches configured client-privileged pattern:&lt;br&gt;add [PRIVILEGED] header / marker&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D9;strokeColor=#D98B18;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="370" width="420" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="journal" value="COMPLIANCE JOURNALING&lt;br&gt;&lt;font style='font-size:12px'&gt;Journal matching messages to the designated&lt;br&gt;compliance mailbox / journaling destination&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE7E7;strokeColor=#C94343;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="555" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="attach" value="RULE 2 — ATTACHMENT FILTERING&lt;br&gt;&lt;font style='font-size:12px'&gt;Block executable attachments&lt;br&gt;Allow signed PDFs (subject to validation)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0D9;strokeColor=#D98B18;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="590" y="370" width="420" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dlp" value="OUTBOUND DLP CONTROL&lt;br&gt;&lt;font style='font-size:12px'&gt;Inspect for payment-card data and client reference numbers&lt;br&gt;Prevent or quarantine prohibited external disclosure&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDE7E7;strokeColor=#C94343;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="370" width="420" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="disclaim" value="RULES 3–5 — OFFICE DISCLAIMERS&lt;br&gt;&lt;font style='font-size:12px'&gt;Apply the appropriate Manchester / Leeds / other&lt;br&gt;approved office disclaimer based on sender attributes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F5E9;strokeColor=#269653;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="590" y="555" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="recipient" value="DELIVERY / EXTERNAL RECIPIENT&lt;br&gt;&lt;font style='font-size:12px'&gt;Message proceeds only after applicable controls&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FF;strokeColor=#3973C6;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="555" width="420" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="DESIGN NOTES&lt;br&gt;• Confirm exact subject patterns, compliance mailbox and legal journaling requirements.&lt;br&gt;• Confirm the three office-disclaimer rule conditions and precedence.&lt;br&gt;• Validate DLP identifiers and attachment policy in a test environment before enforcement." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F5F7;strokeColor=#718096;fontSize=13;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="735" width="1000" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sender" target="exo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Subject inspection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="exo" target="priv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Attachment inspection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="exo" target="attach">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Outbound inspection" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="exo" target="dlp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Matching message" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="priv" target="journal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Passes attachment policy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="attach" target="disclaim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Passes DLP policy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="dlp" target="recipient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Disclaimer applied" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="disclaim" target="recipient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Journal copy / parallel compliance action" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#52657A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="journal" target="disclaim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
